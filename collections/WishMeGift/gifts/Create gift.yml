@@ -1,0 +1,25 @@
+info:
+  name: Create gift
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/wishlists/1/gifts
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Jeu de société",
+        "description": "Un cadeau de démonstration",
+        "url": "https://example.com/cadeau",
+        "price": 29.99,
+        "desireLevel": "LEVEL5"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,24 @@
+info:
+  name: Create wishlist
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/wishlists/users/1
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Démo 2",
+        "description": "Liste de démo 2",
+        "eventDate": "2026-05-05",
+        "theme": "CHRISTMAS"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

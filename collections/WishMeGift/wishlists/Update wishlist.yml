@@ -1,0 +1,24 @@
+info:
+  name: Update wishlist
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/wishlists/1
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Démo modifiée",
+        "description": "Liste de démo modifiée",
+        "eventDate": "2026-05-05",
+        "theme": "CHRISTMAS"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

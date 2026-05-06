@@ -1,0 +1,7 @@
+info:
+  name: gifts
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

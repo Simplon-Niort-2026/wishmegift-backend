@@ -1,0 +1,25 @@
+info:
+  name: Update gift
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/wishlists/1/gifts/4
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Jeu de société modifié",
+        "description": "Un cadeau de démonstration modifié",
+        "url": "https://example.com/cadeau",
+        "price": 34.99,
+        "desireLevel": "LEVEL3"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
