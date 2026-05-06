@@ -12,8 +12,8 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepositoryInjected) {
-        this.userRepository = userRepositoryInjected;
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
     public Optional<UserEntity> findById(Long userId) {

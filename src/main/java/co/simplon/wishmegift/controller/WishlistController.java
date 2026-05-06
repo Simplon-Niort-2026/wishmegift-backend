@@ -28,9 +28,9 @@ public class WishlistController {
     private final WishlistService wishlistService;
     private final UserService userService;
 
-    public WishlistController(WishlistService wishlistServiceInjected, UserService userServiceInjected) {
-        this.wishlistService = wishlistServiceInjected;
-        this.userService = userServiceInjected;
+    public WishlistController(WishlistService wishlistService, UserService userService) {
+        this.wishlistService = wishlistService;
+        this.userService = userService;
     }
 
     /**

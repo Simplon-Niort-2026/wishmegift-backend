@@ -13,8 +13,8 @@ public class GiftService {
 
     private final GiftRepository giftRepository;
 
-    public GiftService(GiftRepository giftRepositoryInjected) {
-        this.giftRepository = giftRepositoryInjected;
+    public GiftService(GiftRepository giftRepository) {
+        this.giftRepository = giftRepository;
     }
 
     public GiftEntity create(GiftEntity giftEntity) {
@@ -25,7 +25,9 @@ public class GiftService {
         Optional<GiftEntity> optional = this.giftRepository.findById(giftId);
         if (optional.isPresent()) {
             GiftEntity giftToUpdate = optional.get();
-            giftToUpdate.setDesireLevel(giftUpdated.getDesireLevel());
+            if (giftUpdated.getDesireLevel() != null) {
+                giftToUpdate.setDesireLevel(giftUpdated.getDesireLevel());
+            }
             if (giftUpdated.getName() != null && !giftUpdated.getName().isEmpty()) {
                 giftToUpdate.setName(giftUpdated.getName());
             }

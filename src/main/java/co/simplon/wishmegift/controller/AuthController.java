@@ -49,7 +49,7 @@ public class AuthController {
 
         AuthDTO registeredDTO = this.authService.register(authDTO);
         if (registeredDTO == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid password format");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid registration data");
         }
 
         return registeredDTO;

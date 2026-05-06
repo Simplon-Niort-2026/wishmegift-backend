@@ -14,8 +14,8 @@ public class WishlistService {
 
     private final WishlistRepository wishlistRepository;
 
-    public WishlistService(WishlistRepository wishlistRepositoryInjected) {
-        this.wishlistRepository = wishlistRepositoryInjected;
+    public WishlistService(WishlistRepository wishlistRepository) {
+        this.wishlistRepository = wishlistRepository;
     }
 
     public WishlistEntity create(WishlistEntity wishlist) {
@@ -35,7 +35,9 @@ public class WishlistService {
         Optional<WishlistEntity> optional = this.wishlistRepository.findById(id);
         if (optional.isPresent()) {
             WishlistEntity wishlistToUpdate = optional.get();
-            wishlistToUpdate.setTheme(wishlist.getTheme());
+            if (wishlist.getTheme() != null) {
+                wishlistToUpdate.setTheme(wishlist.getTheme());
+            }
             if (wishlist.getTitle() != null && !wishlist.getTitle().isEmpty()) {
                 wishlistToUpdate.setTitle(wishlist.getTitle());
             }
@@ -51,7 +53,7 @@ public class WishlistService {
             if (wishlist.getEventDate() != null) {
                 wishlistToUpdate.setEventDate(wishlist.getEventDate());
             }
-            if (!wishlist.getSharedWithUsers().isEmpty()) {
+            if (wishlist.getSharedWithUsers() != null) {
                 wishlistToUpdate.setSharedWithUsers(wishlist.getSharedWithUsers());
             }
             return this.wishlistRepository.save(wishlistToUpdate);

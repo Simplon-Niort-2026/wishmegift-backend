@@ -13,9 +13,9 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepositoryInjected, PasswordEncoder passwordEncoderInjected) {
-        this.userRepository = userRepositoryInjected;
-        this.passwordEncoder = passwordEncoderInjected;
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public AuthDTO login(AuthDTO authDTO) {
@@ -29,6 +29,9 @@ public class AuthService {
 
     public AuthDTO register(AuthDTO authDTO) {
 
+        if (this.userRepository.findByEmail(authDTO.getEmail()) != null) {
+            return null;
+        }
         if (authDTO.getPassword() == null
                 || !authDTO.getPassword().matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z0-9]).{12,}$")) {
             return null;

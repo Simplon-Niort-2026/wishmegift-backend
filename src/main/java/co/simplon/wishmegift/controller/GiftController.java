@@ -30,22 +30,23 @@ public class GiftController {
     private final GiftService giftService;
     private final UserService userService;
 
-    public GiftController(WishlistService wishlistServiceInjected, GiftService giftServiceInjected,
-            UserService userServiceInjected) {
-        this.wishlistService = wishlistServiceInjected;
-        this.giftService = giftServiceInjected;
-        this.userService = userServiceInjected;
+    public GiftController(WishlistService wishlistService, GiftService giftService,
+            UserService userService) {
+        this.wishlistService = wishlistService;
+        this.giftService = giftService;
+        this.userService = userService;
     }
 
     /**
      * Adds a new gift to an existing wishlist.
      *
      * @param wishlistId identifier of the wishlist that will receive the gift
-     * @param gift gift data sent by the client
+     * @param gift       gift data sent by the client
      * @return the updated wishlist containing the newly created gift
-     * @throws ResponseStatusException with HTTP 404 when the wishlist does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist does not
+     *                                 exist
      */
-    @PostMapping("")
+    @PostMapping
     @ResponseStatus(HttpStatus.OK)
     public WishlistEntity create(@PathVariable Long wishlistId, @RequestBody GiftEntity gift) {
         WishlistEntity wishlist = this.wishlistService.findById(wishlistId);
@@ -62,9 +63,10 @@ public class GiftController {
      *
      * @param wishlistId identifier of the wishlist whose gifts must be returned
      * @return all gifts attached to the wishlist
-     * @throws ResponseStatusException with HTTP 404 when the wishlist does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist does not
+     *                                 exist
      */
-    @GetMapping("")
+    @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Set<GiftEntity> findAll(@PathVariable Long wishlistId) {
         WishlistEntity wishlist = this.wishlistService.findById(wishlistId);
@@ -78,9 +80,10 @@ public class GiftController {
      * Retrieves a gift from a wishlist by its identifier.
      *
      * @param wishlistId identifier of the wishlist that should contain the gift
-     * @param giftId identifier of the gift to retrieve
+     * @param giftId     identifier of the gift to retrieve
      * @return the requested gift
-     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does
+     *                                 not exist
      */
     @GetMapping("/{giftId}")
     @ResponseStatus(HttpStatus.OK)
@@ -100,11 +103,12 @@ public class GiftController {
     /**
      * Updates a gift belonging to a wishlist.
      *
-     * @param wishlistId identifier of the wishlist that should contain the gift
-     * @param giftId identifier of the gift to update
+     * @param wishlistId  identifier of the wishlist that should contain the gift
+     * @param giftId      identifier of the gift to update
      * @param giftUpdated new gift data sent by the client
      * @return the updated gift
-     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does
+     *                                 not exist
      */
     @PutMapping("/{giftId}")
     @ResponseStatus(HttpStatus.OK)
@@ -126,9 +130,10 @@ public class GiftController {
      * Removes a gift from a wishlist and deletes it from the database.
      *
      * @param wishlistId identifier of the wishlist that contains the gift
-     * @param giftId identifier of the gift to delete
+     * @param giftId     identifier of the gift to delete
      * @return the updated wishlist after the gift has been removed
-     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist or gift does
+     *                                 not exist
      */
     @DeleteMapping("/{giftId}")
     @ResponseStatus(HttpStatus.OK)
@@ -155,11 +160,12 @@ public class GiftController {
     /**
      * Books a gift for a specific user.
      *
-     * @param wishlistId identifier of the wishlist that contains the gift
-     * @param giftId identifier of the gift to book
+     * @param wishlistId     identifier of the wishlist that contains the gift
+     * @param giftId         identifier of the gift to book
      * @param bookedByUserId identifier of the user booking the gift
      * @return the booked gift
-     * @throws ResponseStatusException with HTTP 404 when the wishlist, gift, or user does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist, gift, or
+     *                                 user does not exist
      */
     @PostMapping("/{giftId}/booked/{bookedByUserId}")
     @ResponseStatus(HttpStatus.OK)
@@ -174,6 +180,9 @@ public class GiftController {
         if (optionalGift.isPresent()) {
             Optional<UserEntity> optionalUser = this.userService.findById(bookedByUserId);
             if (optionalUser.isPresent()) {
+                if (optionalGift.get().getBooked()) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Gift is already booked");
+                }
                 return this.giftService.book(optionalGift.get(), optionalUser.get());
             }
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No user found with id: " + bookedByUserId);
@@ -184,11 +193,12 @@ public class GiftController {
     /**
      * Removes a booking from a gift for a specific user.
      *
-     * @param wishlistId identifier of the wishlist that contains the gift
-     * @param giftId identifier of the gift to unbook
+     * @param wishlistId     identifier of the wishlist that contains the gift
+     * @param giftId         identifier of the gift to unbook
      * @param bookedByUserId identifier of the user who booked the gift
      * @return the unbooked gift
-     * @throws ResponseStatusException with HTTP 404 when the wishlist, gift, user, or matching booking does not exist
+     * @throws ResponseStatusException with HTTP 404 when the wishlist, gift, user,
+     *                                 or matching booking does not exist
      */
     @DeleteMapping("/{giftId}/booked/{bookedByUserId}")
     @ResponseStatus(HttpStatus.OK)
@@ -204,7 +214,7 @@ public class GiftController {
             Optional<UserEntity> optionalUser = this.userService.findById(bookedByUserId);
             if (optionalUser.isPresent()) {
                 if (optionalGift.get().getBookedByUser() != null
-                        && optionalGift.get().getBookedByUser().equals(optionalUser.get())) {
+                        && optionalGift.get().getBookedByUser().getId().equals(bookedByUserId)) {
                     return this.giftService.unbook(optionalGift.get());
                 }
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Gift not booked by user: " + bookedByUserId);
