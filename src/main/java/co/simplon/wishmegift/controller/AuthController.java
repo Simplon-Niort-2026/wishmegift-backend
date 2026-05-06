@@ -20,6 +20,13 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /**
+     * Authenticates a user with the provided credentials.
+     *
+     * @param authDTO credentials sent by the client
+     * @return authenticated user data returned by the authentication service
+     * @throws ResponseStatusException with HTTP 401 when the credentials are invalid
+     */
     @PostMapping("/login")
     public AuthDTO login(@RequestBody AuthDTO authDTO) {
 
@@ -30,6 +37,13 @@ public class AuthController {
         return loggedDTO;
     }
 
+    /**
+     * Registers a new user account.
+     *
+     * @param authDTO registration data sent by the client
+     * @return registered user data returned by the authentication service
+     * @throws ResponseStatusException with HTTP 400 when the password format is invalid
+     */
     @PostMapping("/register")
     public AuthDTO register(@RequestBody AuthDTO authDTO) {
 
